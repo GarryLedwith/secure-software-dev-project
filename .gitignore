@@ -1,0 +1,16 @@
+.env
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# v1.0 baseline runtime files (created when insecure_app is run)
+insecure_app/stockdrop.db
+insecure_app/static/
+insecure_app/.venv/
+.venv/
+
+# Old runtime data snapshots (databases, uploads, logs)
+data.old-*/
+
+

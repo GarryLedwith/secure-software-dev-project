@@ -1,0 +1,37 @@
+{# StockDrop v1.0 layout: Inline <style>, no CSP, logout is a GET link (TH1). #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StockDrop{% if title %} - {{ title }}{% endif %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #f4f4f4; color: #222; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    nav a { margin-left: 1rem; color: #0645ad; }
+    main { background: #fff; padding: 1.5rem; border-radius: 4px; max-width: 800px; }
+    label { display: block; margin-top: .8rem; }
+    input[type=text], input[type=password], input[type=email] { width: 100%; padding: .4rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: .5rem 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; }
+    .error { color: #b00020; font-weight: bold; }
+    pre { background: #222; color: #eee; padding: 1rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StockDrop</h1>
+    <nav>
+      <a href="/files">My files</a>
+      <a href="/register">Register</a>
+      <a href="/login">Login</a>
+      {# TH1: logout on a GET; <img src="/logout"> on any page signs the user out #}
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

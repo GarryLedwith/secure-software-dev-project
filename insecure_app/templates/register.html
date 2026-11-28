@@ -1,0 +1,26 @@
+{# StockDrop v1.0  registration form: No validation or password rules, client or server (TH1). #}
+{% extends "base.html" %}
+{% set title = "Register" %}
+{% block content %}
+  <h2>Register</h2>
+
+  {# TH1: type="text" for email, no minlength/pattern, no required - and app.py
+     enforces nothing either. TH1: no CSRF token. #}
+  <form method="post" action="/register">
+    <label>Email
+      <input type="text" name="email">
+    </label>
+    <label>Display name
+      <input type="text" name="name">
+    </label>
+    <label>Phone
+      <input type="text" name="phone">
+    </label>
+    <label>Password
+      <input type="password" name="password">
+    </label>
+    <button type="submit">Create account</button>
+  </form>
+
+  <p>Already registered? <a href="/login">Login</a></p>
+{% endblock %}

@@ -1,0 +1,41 @@
+{# StockDrop v1.0  file list:  Shows every row in files (TH6); delete is a
+   GET link with an inline onclick (TH1). Autoescape stays on: XSS is not a
+   baseline weakness (threat model Section 8). #}
+{% extends "base.html" %}
+{% set title = "Files" %}
+{% block content %}
+  <h2>Stock sheets</h2>
+
+  {# TH7: any file, any size, original name kept; TH1: no CSRF token #}
+  <form method="post" action="/upload" enctype="multipart/form-data">
+    <label>Upload a stock sheet
+      <input type="file" name="file">
+    </label>
+    <button type="submit">Upload</button>
+  </form>
+
+  <h3>All files</h3>
+  {# TH6: app.py selects every row, not just the current user's #}
+  <table>
+    <tr><th>ID</th><th>Owner</th><th>Name</th><th>Type</th><th></th></tr>
+    {% for f in files %}
+    <tr>
+      <td>{{ f.id }}</td>
+      <td>{{ f.owner }}</td>
+      <td><a href="/files/{{ f.id }}">{{ f.filename }}</a></td>
+      {# TH7: client-supplied Content-Type stored and shown as fact #}
+      <td>{{ f.content_type }}</td>
+      <td>
+        {# TH1: state change on a GET; TH6: no owner check behind it.
+           onclick confirm is the only "protection" - and an inline handler. #}
+        <a href="/delete/{{ f.id }}" onclick="return confirm('Delete {{ f.filename }}?')">delete</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No files yet.</td></tr>
+    {% endfor %}
+  </table>
+
+  {# TH7: the same files are also reachable directly, under their original
+     names, at /static/uploads/<filename> with no login at all #}
+{% endblock %}

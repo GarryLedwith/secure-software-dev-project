@@ -1,0 +1,12 @@
+{# StockDrop v1.0  shown when the email already has an account (TH5: confirms registration status). #}
+{% extends "base.html" %}
+{% set title = "Already registered" %}
+{% block content %}
+  <h2>Email already registered</h2>
+
+  {# TH5: tells the visitor this exact address has an account; the email is
+     echoed back, so the page also depends on autoescape for XSS safety #}
+  <p>The address <strong>{{ email }}</strong> already has a StockDrop account.</p>
+
+  <p><a href="/login">Log in</a> or <a href="/register">try a different email</a>.</p>
+{% endblock %}

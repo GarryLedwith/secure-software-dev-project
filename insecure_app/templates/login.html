@@ -1,0 +1,24 @@
+{# StockDrop v1.0  login form:  Distinct error messages leak which emails exist (TH5). #}
+{% extends "base.html" %}
+{% set title = "Login" %}
+{% block content %}
+  <h2>Login</h2>
+
+  {# TH5: app.py passes either "no such user" or "wrong password" - user enumeration #}
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {# TH1: no CSRF token, and nothing stops a script posting here in a loop #}
+  <form method="post" action="/login">
+    <label>Email
+      <input type="text" name="email" value="{{ email or '' }}">
+    </label>
+    <label>Password
+      <input type="password" name="password">
+    </label>
+    <button type="submit">Log in</button>
+  </form>
+
+  <p>No account? <a href="/register">Register</a></p>
+{% endblock %}

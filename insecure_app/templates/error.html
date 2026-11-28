@@ -1,0 +1,12 @@
+{# StockDrop v1.0 error page:  Renders the full stack trace to the browser (TH5). #}
+{% extends "base.html" %}
+{% set title = "Error" %}
+{% block content %}
+  <h2>Something went wrong</h2>
+
+  {# TH5: traceback.format_exc() from app.py - exposes SQL text, file paths,
+     submitted values and library versions to whoever triggered the error #}
+  <pre>{{ trace }}</pre>
+
+  <p><a href="/files">Back to files</a></p>
+{% endblock %}

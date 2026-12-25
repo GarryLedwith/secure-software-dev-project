@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockDrop V2.0 {% if title %} · {{ title }}{% endif %}</title>
+  {# C5: one external stylesheet and no inline script or style, so the page
+     works under the Content-Security-Policy. S6: every value is autoescaped. #}
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">StockDrop</a>
+    {% if user %}
+      <nav>
+        <span>Signed in as {{ user.display_name }}</span>
+        <a href="/files">My files</a>
+        {% if user.is_admin %}<a href="/admin/files">All files</a><a href="/admin/audit">Audit log</a>{% endif %}
+        {# E3, C4: logout is a POST form carrying the per-session CSRF token #}
+        <form method="post" action="/logout">
+          <input type="hidden" name="csrf_token" value="{{ user.session.csrf_token }}">
+          <button type="submit">Sign out</button>
+        </form>
+      </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% set title = "My files" %}
+{# E4 file list with the E5 upload form. C8: app.py passes in the current
+   user's files only. File names and descriptions are autoescaped (S6). #}
+{% block content %}
+<h1>My stock sheets</h1>
+{% if error %}<p class="errors">{{ error }}</p>{% endif %}
+{# C4: CSRF token. C9: accept and the size text are hints for the browser;
+   the server validates type, size and content itself. #}
+<form method="post" action="/upload" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ user.session.csrf_token }}">
+  <label>File (.csv or .pdf, up to {{ max_mb }} MB) <input type="file" name="file" accept=".csv,.pdf" required></label>
+  <label>Description (optional) <input type="text" name="description" maxlength="200"></label>
+  <button type="submit">Upload</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Size</th><th>Description</th><th>Uploaded</th><th></th></tr></thead>
+  <tbody>
+  {% for f in files %}
+    <tr>
+      <td><a href="/files/{{ f.id }}">{{ f.display_name }}</a></td>
+      <td>{{ f.size }} B</td>
+      <td>{{ f.description }}</td>
+      <td>{{ f.created_at }}</td>
+      {# E7, C4: delete is a POST form with the CSRF token; the route checks ownership (C8) #}
+      <td><form method="post" action="/files/{{ f.id }}/delete"><input type="hidden" name="csrf_token" value="{{ user.session.csrf_token }}"><button type="submit">Delete</button></form></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No files yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

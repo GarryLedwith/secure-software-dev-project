@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% set title = "Register" %}
+{# E1 registration form. C1, C2: the limits here mirror validation.py and the
+   password policy; the server enforces them again. #}
+{% block content %}
+<h1>Create an account</h1>
+{% if errors %}<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" action="/register" autocomplete="off">
+  <label>Email <input type="email" name="email" maxlength="254" required></label>
+  <label>Display name <input type="text" name="display_name" maxlength="60" required></label>
+  <label>Phone <input type="tel" name="phone" maxlength="20" required></label>
+  <label>Password (12+ characters) <input type="password" name="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+  <button type="submit">Register</button>
+</form>
+<p>Already registered? <a href="/login">Sign in</a>.</p>
+{% endblock %}

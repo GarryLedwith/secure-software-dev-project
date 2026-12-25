@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% set title = "Registered" %}
+{# X1, C5: the same page whether or not the email was already registered, so
+   it does not reveal who has an account (TH5). #}
+{% block content %}
+<h1>Thanks</h1>
+<p>If this email address was not already registered, your account has been created. You can now <a href="/login">sign in</a>. If you already had an account, sign in with your existing password.</p>
+{% endblock %}

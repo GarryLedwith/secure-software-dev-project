@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% set title = "All files" %}
+{# Admin only (T4): the route sits behind require_admin (C8). Lists every user's files. #}
+{% block content %}
+<h1>All files (admin)</h1>
+<table>
+  <thead><tr><th>Name</th><th>Owner ID</th><th>Size</th><th>Uploaded</th><th></th></tr></thead>
+  <tbody>
+  {% for f in files %}
+    <tr>
+      <td><a href="/files/{{ f.id }}">{{ f.display_name }}</a></td>
+      <td><code>{{ f.owner_id }}</code></td>
+      <td>{{ f.size }} B</td>
+      <td>{{ f.created_at }}</td>
+      {# C4: POST form with the CSRF token #}
+      <td><form method="post" action="/admin/files/{{ f.id }}/delete"><input type="hidden" name="csrf_token" value="{{ user.session.csrf_token }}"><button type="submit">Delete</button></form></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No files.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

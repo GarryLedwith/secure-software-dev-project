@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% set title = status %}
+{# X2, C5: a status code, a fixed message and an incident reference. Never
+   exception text, SQL or paths. #}
+{% block content %}
+<h1>{{ status }}</h1>
+<p>{{ message }}</p>
+{% if reference %}<p>Reference: <code>{{ reference }}</code></p>{% endif %}
+<p><a href="/">Back to StockDrop</a></p>
+{% endblock %}

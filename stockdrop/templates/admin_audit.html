@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% set title = "Audit log" %}
+{# Admin only (T4, C8). Read-only view of the audit_log table (C10, asset A6). #}
+{% block content %}
+<h1>Audit log (latest 200)</h1>
+<table>
+  <thead><tr><th>Time</th><th>Event</th><th>Outcome</th><th>User ID</th><th>Client IP</th><th>Detail</th></tr></thead>
+  <tbody>
+  {% for e in events %}
+    <tr><td>{{ e.ts }}</td><td>{{ e.event }}</td><td>{{ e.outcome }}</td><td><code>{{ e.user_id or "-" }}</code></td><td>{{ e.client_ip or "-" }}</td><td>{{ e.detail or "" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,15 +1,19 @@
-{# StockDrop v1.0  login form:  Distinct error messages leak which emails exist (TH5). #}
+{# StockDrop v1.0 login form (insecure baseline, E2).
+   TH5: two different error messages reveal which emails hold accounts.
+   TH1: nothing limits repeated login attempts. #}
 {% extends "base.html" %}
 {% set title = "Login" %}
 {% block content %}
   <h2>Login</h2>
 
-  {# TH5: app.py passes either "no such user" or "wrong password" - user enumeration #}
+  {# TH5 (EX1): app.py passes either "No such user" or "Wrong password", which
+     confirms whether the email is registered. Fixed in v2.0 by C5 and C3. #}
   {% if error %}
     <p class="error">{{ error }}</p>
   {% endif %}
 
-  {# TH1: no CSRF token, and nothing stops a script posting here in a loop #}
+  {# TH1: a script can post here in a loop; there is no delay or limit.
+     Fixed in v2.0 by C3. #}
   <form method="post" action="/login">
     <label>Email
       <input type="text" name="email" value="{{ email or '' }}">

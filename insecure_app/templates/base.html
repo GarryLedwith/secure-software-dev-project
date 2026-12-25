@@ -1,4 +1,7 @@
-{# StockDrop v1.0 layout: Inline <style>, no CSP, logout is a GET link (TH1). #}
+{# StockDrop v1.0 layout (insecure baseline).
+   TH1: logout is a plain GET link.
+   No security headers are set and the CSS is inline; v2.0 adds a
+   Content-Security-Policy under C5 (TH5). #}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +29,8 @@
       <a href="/files">My files</a>
       <a href="/register">Register</a>
       <a href="/login">Login</a>
-      {# TH1: logout on a GET; <img src="/logout"> on any page signs the user out #}
+      {# TH1 (E3): logout is a GET, so <img src="/logout"> on any page signs the
+         user out. The threat model's E3 is a POST. #}
       <a href="/logout">Logout</a>
     </nav>
   </header>

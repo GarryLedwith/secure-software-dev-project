@@ -1,11 +1,13 @@
-{# StockDrop v1.0  registration form: No validation or password rules, client or server (TH1). #}
+{# StockDrop v1.0 registration form (insecure baseline, E1).
+   TH1: no password rule or input validation, in the browser or on the server.
+   Fixed in v2.0 by C2 (password policy) and C1 (typed, validated forms). #}
 {% extends "base.html" %}
 {% set title = "Register" %}
 {% block content %}
   <h2>Register</h2>
 
-  {# TH1: type="text" for email, no minlength/pattern, no required - and app.py
-     enforces nothing either. TH1: no CSRF token. #}
+  {# TH1: email is type="text"; no field has required, minlength or pattern,
+     and app.py enforces nothing either. #}
   <form method="post" action="/register">
     <label>Email
       <input type="text" name="email">

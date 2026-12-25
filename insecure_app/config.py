@@ -4,13 +4,12 @@
 # Threats in this file:
 #   TH5 Information disclosure (A02 Security Misconfiguration)
 #       Secrets hard-coded in source, and the debug flag switched on.
-#       Fixed in v2.0 by C6 (secrets from the environment) and C5 (debug off).
+#     
 #   TH7 Tampering (A01 Broken Access Control)
 #       The upload directory sits inside the static web root.
-#       Fixed in v2.0 by C9 (uploads/ outside the web root).
+#     
 #
-# Dependency assumptions not met: D2 (file permissions), D5 (secrets supplied
-# by the host and never committed).
+# The dependency assumptions  D2 (file permissions) are also not met:
 
 
 # TH5: signing secret committed to the repository (asset A5). It is also never
@@ -29,5 +28,5 @@ DB_PATH = "stockdrop.db"
 UPLOAD_DIR = "static/uploads"      # TH7: inside the static web root, served by /static
 
 # TH5: debug=True makes FastAPI render stack traces (SQL text, file paths) in
-# the browser (exit point EX2).
+# the browser
 DEBUG = True

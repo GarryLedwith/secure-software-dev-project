@@ -1,0 +1,15 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+header { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.25rem; background: #1e3a5f; color: #fff; }
+header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+header nav { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+header nav a { color: #cfe3ff; }
+header form { display: inline; }
+main { max-width: 56rem; margin: 2rem auto; padding: 0 1.25rem; }
+form { display: grid; gap: .75rem; max-width: 28rem; margin-bottom: 2rem; }
+label { display: grid; gap: .25rem; font-size: .9rem; }
+input { padding: .5rem; border: 1px solid #bbb; border-radius: 4px; font: inherit; }
+button { padding: .5rem .9rem; border: 0; border-radius: 4px; background: #1e3a5f; color: #fff; font: inherit; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+td form { margin: 0; }
+.errors { color: #9b1c1c; }

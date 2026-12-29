@@ -2,21 +2,59 @@
 
 Secured version of the insecure StockDrop v1.0 baseline
 
-## Run it
+## Run both apps locally
+
+The repository has two versions of the same application:
+
+| Folder | Version | What it is |
+| --- | --- | --- |
+| `insecure_app/` | v1.0 | The insecure baseline app. |
+| `stockdrop/` | v2.0 | The secured version. |
+
+You need Python 3.12 and git. 
+
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/GarryLedwith/secure-software-dev-project.git
+cd secure-software-dev-project
+
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-python -m stockdrop keygen            # prints two `export ...` lines; it does NOT set them
 ```
 
-`keygen` only prints the secrets. 
+One virtual environment is enough for both apps: `requirements.txt` includes
+everything the insecure app needs.
 
-Copy the two `export` lines that is printed and run
-them in the same terminal, and then set the dev-cookie flag. 
-Every `stockdrop` command fails with `Configuration error: Environment variable STOCKDROP_MASTER_KEY is
-required but not set` until this is step is complete (control C6).
+### 2. Run the insecure app (v1.0)
+
+```bash
+cd insecure_app
+uvicorn app:app --port 8001           # http://127.0.0.1:8001
+```
+
+Run it from inside `insecure_app/`, because it finds its templates, database
+and upload folder relative to the current directory. It needs no setup: the
+database is created on first start and an admin account is seeded from
+`insecure_app/config.py`.
+
+- Admin login: `admin@stockdrop.local` / `password`
+- Or register a new user at `/register`.
+
+
+### 3. Run the secured app (v2.0)
+
+Open a second terminal in the repository root and activate the same virtual
+environment (`source .venv/bin/activate`).
+
+```bash
+python -m stockdrop keygen            # prints two `export ...` lines but  it does NOT set them
+```
+
+`keygen` only prints the secrets. Copy the two `export` lines it prints and run
+them in the same terminal, then set the dev-cookie flag. Until this is done,
+every `stockdrop` command fails with `Configuration error: Environment variable
+STOCKDROP_MASTER_KEY is required but not set` (control C6).
 
 ```bash
 export STOCKDROP_MASTER_KEY=<value from keygen>
@@ -27,11 +65,23 @@ python -m stockdrop init-db --admin-email ops@example.ie --admin-name "Ops Admin
 python -m stockdrop serve             # http://127.0.0.1:8000
 ```
 
+`init-db` asks you to type an admin password twice. It must be at least 12
+characters. Log in with the admin email and that password, or register a new
+user at `/register`.
+
+
+
+
+### 4. Run both at once
+
+The two apps use different ports (8001 and 8000), so they can run side by side
+in two terminals. They do not share a database, so an account made in one does
+not exist in the other.
+
 ### Tests and static analysis
 
 ```bash
-scripts/check.sh                      # pytest + bandit + pip-audit + stale-identifier grep
-python -m pytest -q                   # 118 tests: one file per threat TH1-TH7, plus S1-S7
+python -m pytest -q                   # 112 tests: one file per threat TH1-TH7
 python -m bandit -r stockdrop -ll     # must report 0 issues
 pip-audit -r requirements.txt         # must report no known vulnerabilities
 ```

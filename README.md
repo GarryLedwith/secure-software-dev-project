@@ -4,7 +4,7 @@ Secured version of the insecure StockDrop v1.0 baseline
 
 ## Run both apps locally
 
-The repository has two versions of the same application:
+The repository has two versions of the same application (both have their own README):
 
 | Folder | Version | What it is |
 | --- | --- | --- |
